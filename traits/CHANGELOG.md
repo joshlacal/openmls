@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+- Catbird fork: **Breaking:** `MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519` now uses code point `0x0010`, the value draft-ietf-mls-pq-ciphersuites-07/08 request from IANA (was the provisional `0x004F`). See openmls/openmls#2348.
+
 ## 0.7.0 (2026-11-23)
 
 ### Added

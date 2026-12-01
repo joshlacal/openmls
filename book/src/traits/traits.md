@@ -35,7 +35,7 @@ IANA code points yet, so OpenMLS uses provisional ones that may change.
 
 | Draft | Ciphersuite                                            | Code point | Rust Crypto | Libcrux |
 | ----- | ------------------------------------------------------ | ---------- | ----------- | ------- |
-| TBD1  | MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519        | 0x004F     | ✓           | ✓       |
+| 0x0010 | MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519       | 0x0010     | ✓           | ✓       |
 | TBD2  | MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519        | 0x004E     | ✓           | ✓       |
 | TBD3  | MLS_128_MLKEM768P256_AES128GCM_SHA256_P256             | 0xF050     | ✗ (1)       | ✓       |
 | TBD4  | MLS_128_MLKEM768P256_AES256GCM_SHA384_P256             | 0xF051     | ✗ (1)       | ✓       |

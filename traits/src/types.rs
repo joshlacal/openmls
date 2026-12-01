@@ -481,11 +481,12 @@ pub enum Ciphersuite {
 
     /// ML-KEM768 + X25519 (XWing) | AES-GCM128 | SHA2-256 | Ed25519
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD1 (provisional code point)
+    /// [draft-ietf-mls-pq-ciphersuites] 0x0010, the code point requested from IANA since
+    /// draft-07 (was the provisional TBD1 / 0x004F). Not yet in the IANA registry.
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 = 0x004F,
+    MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 = 0x0010,
 
     /// ML-KEM768 + X25519 (XWing) | AES-GCM256 | SHA2-384 | Ed25519
     ///
@@ -735,7 +736,7 @@ impl Ciphersuite {
         Some(match v {
             0x004D => Self::MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519,
             0x0906 => Self::MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87,
-            0x004F => Self::MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519,
+            0x0010 => Self::MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519,
             0x004E => Self::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519,
             0xF050 => Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256,
             0xF051 => Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256,
@@ -852,5 +853,23 @@ mod tests {
             7
         };
         assert_eq!(decoded, expected);
+    }
+
+    /// draft-ietf-mls-pq-ciphersuites-08, Section 6: 0x0010 is
+    /// MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 with KEM 0x647a (MLKEM768-X25519),
+    /// KDF 0x0001, AEAD 0x0001, hash SHA-256 and signature ed25519.
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    #[test]
+    fn mlkem768x25519_aes128gcm_uses_draft_code_point() {
+        let cs = Ciphersuite::MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519;
+        assert_eq!(u16::from(cs), 0x0010);
+        assert_eq!(Ciphersuite::try_from(0x0010u16).unwrap(), cs);
+        assert!(Ciphersuite::try_from(0x004Fu16).is_err());
+
+        assert_eq!(cs.hpke_kem_algorithm() as u16, 0x647a);
+        assert_eq!(cs.hpke_kdf_algorithm() as u16, 0x0001);
+        assert_eq!(cs.hpke_aead_algorithm() as u16, 0x0001);
+        assert_eq!(cs.hash_algorithm(), HashType::Sha2_256);
+        assert_eq!(cs.signature_algorithm(), SignatureScheme::ED25519);
     }
 }
